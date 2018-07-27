@@ -53,7 +53,7 @@ The F operation will map each qubit state `|q1=x,q2=0>` to `|x,f(x)>`. Assumes t
 In order to be more akin to a real quantum computer, and to better handle the potentially large quantum states, a few measurement pipeline objects have been added.
 These can all be found in `qip.qip`
 
-# Measure
+## Measure
 Measure can be applied like any other pipeline object, but it cannot be used as input to any further quantum operations. It effectively _eats_ the qubits it takes as input. The results of the measurement (choice from among probability distribution) are stored in the output dictionary from running the pipeline:
 ```
 q1 = Qubit(n=1)
@@ -73,7 +73,7 @@ q1 = H(Qubit(n=1))
 ```
 We would instead get `measured == 0` or `1` each with chance `p_measure=0.5`.
 
-# StochasticMeasure
+## StochasticMeasure
 This acts as a nop on the quantum state but populated the classic map with a probability distribution over the possible values of the input qubits. It acts as though it were a set of repeated experiments.
 ```
 q1 = Qubit(n=1)
