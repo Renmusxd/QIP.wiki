@@ -3,16 +3,16 @@ This page will serve as home to a list of pipeline operations as well as basics 
 
 # Pipeline construction
 A pipeline starts with some pipeline objects. Currently the only objects which do not require input are Qubits:
-```
+```python
 q = Qubit(n=1)
 ```
 We can perform an operation on a pipeline object by constructing around it:
-```
+```python
 h = H(q)
 ```
 A pipeline isn't truly constructed until `run` is called on a pipeline object, but the graph between objects is saved, `h` knows that it depends on `q`. When we run the pipeline on `h` it will run everything required to satisfy all dependencies recursively.
 
-```
+```python
 output_state, classical_bits = h.run(feed={q: 0})
 ```
 Here the `feed` keyword argument tells the pipeline what values to substitute for pipeline objects. Their dependencies (if any) don't need to be run. Qubits may have default values assigned but without one default to 0 (a vector of size 2^n with a 1.0 in the first position).
@@ -36,7 +36,7 @@ Not gate (flips coefficient of 0 and 1 states for given qubits)
 Controlled Operation gates are used to control whether an operation is applied based on the value of the control bit. Takes at least two inputs (where first is used as control and remaining are passed to Op). Examples include [C(Not)](https://en.wikipedia.org/wiki/Controlled_NOT_gate), [C(Swap)](https://en.wikipedia.org/wiki/Quantum_logic_gate#Fredkin_(CSWAP)_gate), and [C(C(Not))](https://en.wikipedia.org/wiki/Quantum_logic_gate#Toffoli_(CCNOT)_gate) / [Toffoli](https://en.wikipedia.org/wiki/Quantum_logic_gate#Toffoli_(CCNOT)_gate).
 
 Any matrix operation (all above) can be turned into the controlled variant by applying `C`:
-```
+```python
 q1 = Qubit(n=1)
 q2 = Qubit(n=1)
 cn1, cn2 = C(Not)(q1, q2)
@@ -55,7 +55,7 @@ These can all be found in `qip.qip`
 
 ## Measure
 Measure can be applied like any other pipeline object, but it cannot be used as input to any further quantum operations. It effectively _eats_ the qubits it takes as input. The results of the measurement (choice from among probability distribution) are stored in the output dictionary from running the pipeline:
-```
+```python
 q1 = Qubit(n=1)
 q2 = Qubit(n=1)
 cn1, cn2 = C(Not)(q1, q2)
@@ -67,7 +67,7 @@ measured, p_measure = classic[m]
 
 Here we will get `measured == 0` with chance `p_measure=1.0`, though if instead we wrote
 
-```
+```python
 q1 = H(Qubit(n=1))
 ...
 ```
@@ -75,7 +75,7 @@ We would instead get `measured == 0` or `1` each with chance `p_measure=0.5`.
 
 ## StochasticMeasure
 This acts as a nop on the quantum state but populated the classic map with a probability distribution over the possible values of the input qubits. It acts as though it were a set of repeated experiments.
-```
+```python
 q1 = Qubit(n=1)
 q2 = Qubit(n=1)
 cn1, cn2 = C(Not)(q1, q2)
