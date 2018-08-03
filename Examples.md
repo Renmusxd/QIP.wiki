@@ -123,3 +123,4 @@ q2 = Qubit()
 n1, n2 = C(my_circuit)(q1, q2)
 o, c = n2.run()
 ```
+As usual the first qubit `q1` goes to the control but the remaining are sent to the `my_circuit` function. The decorator will allow the function to work as an operator in many situations.
