@@ -68,6 +68,11 @@ cn1, cn2 = C(Not)(q1, q2)
 ```
 Here C(Not) constructs a conditional-Not operation out of the existing `Not` operation. This can be done for any MatrixOp. The first qubit passed to the call is used for the condition while remaining are for the underlying op.
 
+These can be nested since `C` produces a MatrixOp
+```python
+c1, c2, c3 = C(C(Not))(q1, q2, q3)
+```
+
 If you want to have a series of operations all under the same condition, you can use an operator context:
 ```python
 from qip.qubit_util import QubitWrapperContext
