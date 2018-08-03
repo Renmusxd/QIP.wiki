@@ -47,7 +47,7 @@ For those developing their own operations, you can override the `wrap_op_hook(se
 
 ## F
 The F operation is used to insert arbitrary functions into your pipeline. It takes two qubit registers which we will call `q1` and `q2` and a function `f(x)`
-The F operation will map each qubit state `|q1=x,q2=0>` to `|x,f(x)>`. Assumes that `q2` is always in the 0 state, results not guaranteed otherwise.
+The F operation will map each qubit state `|q1=x,q2=q>` to `|x,f(x) xor q>`. 
 
 # Measurement
 In order to be more akin to a real quantum computer, and to better handle the potentially large quantum states, a few measurement pipeline objects have been added.
