@@ -57,3 +57,63 @@ _, classic_map = m.run()
 ```
 Since the measurement operator worked on all 10 qubits, therefore the quantum state has no qubits left over, and is size 0. If it measured only a subset then the quantum state would represent the leftovers.
 
+StochasticMeasure also exists and instead of consuming qubits it simply acts as a no-op and meanwhile populates the classic_map with a probability distribution.
+
+# Conditions
+Conditional qubits are a main method of introducing logic to the circuit
+```python
+q1 = Qubit(n=1)
+q2 = Qubit()
+cn1, cn2 = C(Not)(q1, q2)
+```
+Here C(Not) constructs a conditional-Not operation out of the existing `Not` operation. This can be done for any MatrixOp. The first qubit passed to the call is used for the condition while remaining are for the underlying op.
+
+If you want to have a series of operations all under the same condition, you can use an operator context:
+```python
+from qip.qubit_util import QubitWrapperContext
+
+q1 = Qubit(n=1)
+q2 = Qubit()
+
+with QubitWrapperContext(C, [q1]):
+    h2 = H(q2)
+    n2 = Not(h2)
+
+o, c = n2.run()
+```
+This is equivalent to:
+```python
+q1 = Qubit(n=1)
+q2 = Qubit()
+
+h1, h2 = C(H)(q1, q2)
+n1, n2 = C(Not)(h1, h2)
+
+o, c = n2.run()
+```
+But can be useful for more complicated circuits. Notice that we've lost a reference to `q1` after the context ends, it can be retrieved by doing the following complicated code:
+```python
+q1 = Qubit(n=1)
+q2 = Qubit()
+
+with QubitWrapperContext(C, [q1]) as context:
+    h2 = H(q2)
+    n2 = Not(h2)
+    n1, n2 = context.put_qubits_in_local_context_order(n2)
+```
+but we can use a helpful wrapper to simplify this:
+
+```python
+from qip.qubit_util import QubitFuncWrapper
+
+@QubitFuncWrapper.wrap
+def my_circuit(*qubits):
+    hs = H(*qubits)
+    ns = Not(*qubits)
+
+q1 = Qubit(n=1)
+q2 = Qubit()
+
+n1, n2 = C(my_circuit)(q1, q2)
+o, c = n2.run()
+```
