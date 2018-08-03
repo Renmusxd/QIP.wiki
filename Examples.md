@@ -109,7 +109,8 @@ from qip.qubit_util import QubitFuncWrapper
 @QubitFuncWrapper.wrap
 def my_circuit(*qubits):
     hs = H(*qubits)
-    ns = Not(*qubits)
+    ns = Not(*hs)
+    return ns
 
 q1 = Qubit(n=1)
 q2 = Qubit()
