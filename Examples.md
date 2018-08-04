@@ -42,6 +42,10 @@ q2 = Qubit(n=5)
 h1 = H(q1)
 q3 = Qubit(h1, q2)
 # q3 represents n=10 qubits
+
+q4, q5 = q3.split()
+# q4 and q5 have the same sizes as the
+# inputs to q3 (5 and 5)
 ```
 
 # Measurement
